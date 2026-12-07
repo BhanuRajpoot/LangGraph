@@ -1,0 +1,17 @@
+from langgraph.graph import StateGraph, START, END
+from typing import TypeDict
+
+#defined state
+class BMIState(TypedDict):
+  weight_kg: float
+  height_m: float
+  bmi: float
+
+def calculate_bmi(state: BMIState) -> BMIState:
+  weight = state['weight_kg']
+  height = state['height_m']
+  bmi = weight / (height**2)
+  state['bmi'] = round(bmi,2)
+
+#define you graph
+graph = StateGraph(BMIState)
