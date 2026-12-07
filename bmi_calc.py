@@ -27,3 +27,6 @@ graph.add_edge('calculate_bmi', END)
 bmi_compiled = graph.compile()
 
 #execute the graph
+initial_state = {'weight_kg': 64, 'height_m': 1.52}
+final_state = bmi_compiled.invoke(initial_state)
+print(final_state)
