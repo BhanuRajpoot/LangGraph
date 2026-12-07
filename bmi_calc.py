@@ -15,3 +15,6 @@ def calculate_bmi(state: BMIState) -> BMIState:
 
 #define you graph
 graph = StateGraph(BMIState)
+
+#add node to your graph
+graph.add_node('calculate_bmi', calculate_bmi)
