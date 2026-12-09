@@ -15,21 +15,21 @@ class BatsmanState(TypeDict):
   summary: str
 
 def calculate_strike_rate(state: BatsmanState):
-  state['strike_rate'] = (state['runs'] / state['balls']) * 100
-  return state
+  strike_rate = (state['runs'] / state['balls']) * 100
+  return {'strike_rate': strike_rate}
 
 def calculate_bpb(state: BatsmanState):
-  state['bpb'] = state['balls'] / (state['fours'] + state['sixes'])
-  return state
+  bpb = state['balls'] / (state['fours'] + state['sixes'])
+  return {'bpb': bpb}
 
 def calculate_boundry_percentage(state: BatsmanState):
   boundry_runs = (state['fours'] * 4) + (state['sixes'] * 6)
-  state['boundry_percentage'] = (boundry_runs / state['runs']) * 100
-  return state
+  boundry_percentage = (boundry_runs / state['runs']) * 100
+  return {'boundry_percentage': boundry_percentage}
 
 def calculate_summary(state: BatsmanState):
-  state['summary'] = f"The batsman has scored {state['runs']} runs in {state['balls']} balls. The strike rate is {state['strike_rate']} and the boundary percentage is {state['boundry_percentage']}."
-  return state
+  summary = f"The batsman has scored {state['runs']} runs in {state['balls']} balls. The strike rate is {state['strike_rate']} and the boundary percentage is {state['boundry_percentage']}."
+  return {'summary': summary}
 
 graph = StateGraph(BatsmanState)
 
